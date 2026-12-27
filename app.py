@@ -5,7 +5,7 @@ from groq import Groq
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
-st.set_page_config(page_title="Folio - PDF RAG Chatbot", page_icon="📄", layout="wide")
+st.set_page_config(page_title="Shadow - Your own PDF RAG Chatbot", page_icon="images/logo.png", layout="wide")
 
 
 # ---------------------------------------------------------------
