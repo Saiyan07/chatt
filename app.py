@@ -1,4 +1,3 @@
-import base64
 import html
 from pathlib import Path
 
@@ -100,6 +99,11 @@ st.markdown("""
 [data-testid="stFileUploaderFile"] div:has(> svg), [data-testid="stFileChip"] div:has(> svg) { background:var(--line); }
 [data-testid="stCheckbox"] label > div:first-of-type:not(:has(p)) { box-shadow:0 0 0 1px var(--muted); }
 [data-testid="stChatInputSubmitButton"], [data-testid="stChatInputSubmitButton"] svg { color:var(--muted); }
+[data-testid="stAlertContainer"] { background:rgba(52,81,209,.12); border:1px solid rgba(52,81,209,.3); }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+    background:rgba(210,60,60,.12); border-color:rgba(210,60,60,.4); }
+[data-testid="stAlertContainer"] * { color:var(--text); }
+[data-testid="stSpinner"] * { color:var(--text); }
 .footer { text-align:center; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line);
           padding-top:.8rem; margin-top:2rem; }
 [data-testid="stSidebar"] { border-right: 1px solid var(--line); }
