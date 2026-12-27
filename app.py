@@ -2,7 +2,7 @@ import html
 from pathlib import Path
 
 import streamlit as st
-from groq import Groq
+from google import genai
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
@@ -15,7 +15,7 @@ st.set_page_config(page_title="Shadow - Your own PDF RAG Chatbot", page_icon=str
 # ---------------------------------------------------------------
 SIZE, OVERLAP = 800, 150          # chunk size and overlap, in characters
 TOP_K = 3                         # passages given to the model
-MODEL = "openai/gpt-oss-20b"
+MODEL = "gemini-3.1-flash-lite"
 
 
 @st.cache_resource
@@ -55,11 +55,9 @@ Context:
 {context}
 Question: {question}"""
 
-    client = Groq(api_key=st.secrets["GROQ_API_KEY"])
-    reply = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": prompt}])
-    return reply.choices[0].message.content, sources
+    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+    reply = client.models.generate_content(model=MODEL, contents=prompt)
+    return reply.text, sources
 
 
 # ---------------------------------------------------------------
