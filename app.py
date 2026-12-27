@@ -112,7 +112,6 @@ st.markdown("""
 .brand { display:flex; gap:12px; align-items:center; margin-bottom:1.5rem; }
 .logo { width:40px; height:40px; border-radius:10px; background:#3451d1; color:#fff;
         display:flex; align-items:center; justify-content:center; font-size:20px; }
-.logo-img { width:40px; height:40px; border-radius:10px; object-fit:contain; }
 .brand b { font-size:1.25rem; display:block; line-height:1.2; }
 .brand span, .label { font-size:.72rem; font-weight:600; letter-spacing:.06em; color:var(--muted); }
 
@@ -165,13 +164,13 @@ def ask(question):
 # SIDEBAR
 # ---------------------------------------------------------------
 with st.sidebar:
+    logo_col, name_col = st.columns([1, 4], vertical_alignment="center")
     if LOGO.exists():
-        data = base64.b64encode(LOGO.read_bytes()).decode()
-        mark = f'<img class="logo-img" src="data:image/png;base64,{data}" alt="Shadow logo">'
+        logo_col.image(str(LOGO), width=40)
     else:
-        mark = '<div class="logo">✦</div>'
-    st.markdown(f'<div class="brand">{mark}<div><b>Shadow</b>'
-                '<span>YOUR OWN PDF RAG CHATBOT</span></div></div>', unsafe_allow_html=True)
+        logo_col.markdown('<div class="logo">✦</div>', unsafe_allow_html=True)
+    name_col.markdown('<div class="brand"><div><b>Shadow</b>'
+                      '<span>YOUR OWN PDF RAG CHATBOT</span></div></div>', unsafe_allow_html=True)
     st.toggle("🌙 Dark mode", key="dark_mode")
     st.markdown('<div class="label">SOURCE DOCUMENT · PDF ONLY</div>', unsafe_allow_html=True)
     uploaded = st.file_uploader("Source document", type="pdf", label_visibility="collapsed")
