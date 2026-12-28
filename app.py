@@ -55,7 +55,7 @@ Context:
 {context}
 Question: {question}"""
 
-    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+    client = genai.Client(api_key=st.secrets["Shadow"])
     reply = client.models.generate_content(model=MODEL, contents=prompt)
     return reply.text, sources
 
